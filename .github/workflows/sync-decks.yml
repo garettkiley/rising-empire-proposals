@@ -1,0 +1,55 @@
+name: Sync published pitch decks
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Hourly, offset from the top of the hour.
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync_decks.py"
+      - ".github/workflows/sync-decks.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-published-decks
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proposals site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Copy published deck and rewrite branded URLs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/sync_decks.py
+
+      - name: Commit updates when a source site changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nacelleverse
+          if git diff --cached --quiet -- nacelleverse; then
+            echo "No published deck changes."
+            git checkout -- .sync-manifest.json 2>/dev/null || true
+            git clean -f -- .sync-manifest.json >/dev/null 2>&1 || true
+            exit 0
+          fi
+          git add .sync-manifest.json
+          if git diff --cached --quiet; then
+            echo "No published deck changes."
+            exit 0
+          fi
+          git commit -m "Sync published pitch deck to branded proposal URL"
+          git push

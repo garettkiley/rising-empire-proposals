@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:22:39.238556+00:00",
+  "generated_at": "2026-12-28T09:47:17.966896+00:00",
   "site": "https://proposal.risingempirestudios.com",
   "decks": [
     {
@@ -8,13 +8,13 @@
       "published": "https://garettkiley.github.io/nacelleverse-tcg-proposal-79a0547bdb/",
       "pages_branch": "main",
       "pages_path": "/",
-      "source_sha": "ee22480070e89d47bf5fc08ba3bcabc28e9371f7",
-      "published_etag": "\"6b312588-92e5\"",
-      "published_last_modified": "Sun, 27 Dec 2026 14:49:44 GMT",
-      "files_copied": 104,
-      "text_files_rewritten": 1,
-      "index_sha256": "a97b22633945ac269ebddca43414e5b43ed277ca12b361ee2e1f53fdf99e9655",
-      "tree_sha256": "87f3f4a9d97f26c9af19d8d3e8fa1bef6aa154202f22573da93cc8ec1f0fc050",
+      "source_sha": "6405116cbe04664d49883d645c0a83179fcc34ff",
+      "published_etag": "\"6b31d7e2-931f\"",
+      "published_last_modified": "Mon, 28 Dec 2026 03:30:42 GMT",
+      "files_copied": 171,
+      "text_files_rewritten": 2,
+      "index_sha256": "280e6900d849f72346e205f6d967a3cb71c0f6ced119266a2de70bb1766d0922",
+      "tree_sha256": "0faf3203dda43fa2e1b7232201687fdd8ead99e768762c1b34bd897b375acfdd",
       "og_image": "https://proposal.risingempirestudios.com/nacelleverse/assets/og-nacelleverse-tcg.jpg"
     }
   ]
